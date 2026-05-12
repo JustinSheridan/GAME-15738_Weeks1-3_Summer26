@@ -13,20 +13,33 @@ public class Guard : MonoBehaviour
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    // void Start()
-    // {
-    //     
-    // }
+    void Start()
+    {
+        
+    }
 
     // Update is called once per frame
     void Update()
     {
         progress += Time.deltaTime;
 
-        currentValue = Vector3.Lerp(startValue, endValue, progress/duration);
-        
+        //NUMBERS:
+        //float number = Mathf.Lerp(startValue, endValue, progress / duration);
+
+        //POSITIONS:
+        currentValue = Vector3.Lerp(startValue, endValue, progress / duration);
+
         transform.position = currentValue;
 
-        Debug.Log(currentValue);
+       
+        if(progress >= duration)
+        {
+            Debug.Log("progress is greater to duration");
+        }
+        else
+        {
+            //currentValue == endValue
+            Debug.Log("progress: "+progress+" duration: " + duration);
+        }
     }
 }
